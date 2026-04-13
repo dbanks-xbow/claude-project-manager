@@ -1,0 +1,20 @@
+# Goals — Quarterly Objectives
+# Copy this to goals.yaml and fill in your objectives
+# Referenced by /gm, /dash, /retro, and advisor nudges
+
+quarter: "Q1 2026"
+last_updated: "2026-01-01"
+
+objectives:
+  - name: "Example Objective"
+    target: "Achieve X by end of quarter"
+    priority: 1
+    key_results:
+      - "Key result 1"
+      - "Key result 2"
+      - "Key result 3"
+    progress: 0.0
+    status: "on_track"
+    notes: ""
+
+personal: []

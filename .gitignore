@@ -1,0 +1,20 @@
+# Personal data — never commit
+contacts/*.md
+!contacts/example-contact.md
+goals.yaml
+schedules.yaml
+.mcp.json
+projects/*/
+!projects/_registry.md
+projects/_coding-activity.md
+projects/_front-snapshot.md
+projects/_observations.md
+sounds/
+
+# Claude internal state
+.claude/projects/
+.claude/.cache/
+
+# OS
+.DS_Store
+*.swp

@@ -1,0 +1,46 @@
+# Schedules — Automated Cron Tasks
+# Copy this to schedules.yaml and customize.
+# These are session-only crons — Claude re-schedules them each session via /gm or /setup.
+#
+# Cron syntax: minute hour day_of_month month day_of_week
+# All times are in your local timezone (set TZ env var if needed).
+
+# Replace all channel/user IDs below with your actual Slack IDs.
+# Find your Slack DM channel ID from the Slack URL when viewing your DMs.
+# Find channel IDs via the Slack API or by right-clicking a channel → Copy link.
+
+crons:
+  # Daily coding activity digest
+  # Scans ~/Projects for git activity and writes to projects/_coding-activity.md
+  - name: "coding-digest"
+    schedule: "45 7 * * *"          # 7:45am daily
+    prompt: "Run bash ~/Projects/project-manager/scripts/projects-digest.sh"
+    description: "Daily git activity digest across ~/Projects repos"
+
+  # Daily afternoon pulse — summary sent to your Slack DM
+  - name: "daily-pulse"
+    schedule: "0 16 * * *"          # 4:00pm daily
+    # Replace YOUR_SLACK_DM_CHANNEL_ID with your actual DM channel (e.g. D0XXXXXXXXX)
+    prompt: >
+      Read projects/_registry.md, all active project board.md and log.md files,
+      and projects/_coding-activity.md. Send a detailed daily summary to Slack DM
+      YOUR_SLACK_DM_CHANNEL_ID covering: per-project status, what was built/decided,
+      specific blockers with context, and concrete next steps.
+    description: "Afternoon Slack summary of the day's work"
+
+  # 1:1 prep — checks calendar for sync meetings and sends prep to Slack DM
+  - name: "one-on-one-prep"
+    schedule: "3 9 * * *"           # 9:03am daily
+    prompt: "Run bash ~/Projects/project-manager/scripts/one-on-one-prep.sh and follow its instructions if a 1:1 is detected."
+    description: "Morning 1:1 prep check"
+
+  # PR code review — checks for review-requested PRs and posts summaries
+  # Runs only on weekdays during work hours
+  - name: "pr-review"
+    schedule: "23 14-21 * * 1-5"    # Every hour 9am-5pm CT (14:00-21:00 UTC), weekdays only
+    # Replace YOUR_GITHUB_USERNAME and YOUR_SLACK_DM_CHANNEL_ID
+    prompt: >
+      Search for open PRs assigned to YOUR_GITHUB_USERNAME across your repos,
+      exclude PRs you authored, invoke the code-review skill on each,
+      and post a summary to Slack DM YOUR_SLACK_DM_CHANNEL_ID.
+    description: "Hourly PR review check during work hours"

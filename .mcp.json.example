@@ -1,0 +1,38 @@
+{
+  "mcpServers": {
+    "gws": {
+      "command": "gws",
+      "args": [
+        "mcp",
+        "-s",
+        "gmail,calendar,drive"
+      ]
+    },
+    "notion": {
+      "type": "http",
+      "url": "https://mcp.notion.com/mcp"
+    },
+    "frontapp": {
+      "type": "stdio",
+      "command": "op",
+      "args": [
+        "run", "--",
+        "node", "~/Projects/your-frontapp-mcp/dist/index.js"
+      ],
+      "env": {
+        "FRONTAPP_API_TOKEN": "op://YOUR_VAULT/Front App MCP/token"
+      }
+    },
+    "slack": {
+      "command": "op",
+      "args": [
+        "run", "--",
+        "npx", "-y", "@modelcontextprotocol/server-slack"
+      ],
+      "env": {
+        "SLACK_BOT_TOKEN": "op://YOUR_VAULT/Slack MCP/token",
+        "SLACK_TEAM_ID": "op://YOUR_VAULT/Slack MCP/team_id"
+      }
+    }
+  }
+}
