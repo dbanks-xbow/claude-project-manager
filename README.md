@@ -75,6 +75,7 @@ MCP integrations are optional. The system degrades gracefully — commands skip 
 
 ## Documentation
 
+- [`ONBOARDING.md`](ONBOARDING.md) — start here if you're joining the team
 - [`docs/SETUP.md`](docs/SETUP.md) — step-by-step setup with exact commands
 - [`docs/commands.md`](docs/commands.md) — full slash command reference
 - [`docs/architecture.md`](docs/architecture.md) — how the system works under the hood
