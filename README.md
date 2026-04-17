@@ -36,7 +36,7 @@ Three components wire together:
 
 ```bash
 # 1. Clone the repo
-git clone https://github.com/YOUR_USERNAME/claude-project-manager ~/Projects/project-manager
+git clone https://github.com/dbanks-xbow/claude-project-manager ~/Projects/claude-project-manager
 
 # 2. Copy and configure your goals
 cp goals.example.yaml goals.yaml
